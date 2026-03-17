@@ -1,0 +1,45 @@
+<div class="flex flex-col gap-6">
+  <app-title
+    mainTitle="Lista de Tarefas"
+    subTitle="Gerencie suas tarefas diárias de forma eficiente"
+  />
+
+  <div>
+    <input
+      class="input w-full"
+      type="text"
+      placeholder="Adicionar nova tarefa"
+      (keyup.enter)="addTodo($event)"
+    />
+  </div>
+
+  <div class="flex flex-col gap-2">
+    @for (item of todosService.todoItems(); track item.id) {
+      <div class="p-4 border border-zinc-800 rounded-lg flex items-center gap-4">
+        <span [class.line-through]="item.completed" class="flex-1">{{ item.title }}</span>
+        <span
+          [class.bg-green-700]="item.completed"
+          [class.bg-yellow-700]="!item.completed"
+          class="px-4 py-1 rounded-full text-sm"
+          >{{ item.completed ? 'Concluído' : 'Pendente' }}</span
+        >
+        <div>
+          <button
+            [class.bg-green-700]="!item.completed"
+            [class.bg-zinc-700]="item.completed"
+            class="btn mr-2"
+            (click)="todosService.toggleTodoCompletion(item.id)"
+          >
+            <mat-icon fontSet="material-symbols-outlined">
+              {{ item.completed ? 'undo' : 'check_circle' }}
+            </mat-icon>
+          </button>
+
+          <button class="btn btn-danger" (click)="todosService.removeTodo(item.id)">
+            <mat-icon fontSet="material-symbols-outlined"> delete </mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
